@@ -5,6 +5,7 @@ caslibs
 Decisioning
 Intelligent Decisioning
 SASStudio
+SAS's
 Viya
 
 # Viya API
@@ -15,6 +16,10 @@ jobDefinitions
 jobExecution
 jobRequests
 loginCode
+
+# SAS Solutions
+riskcirrusacl
+riskdata
 
 # Platforms
 Github
@@ -64,6 +69,7 @@ subnets
 PostgreSQL
 
 # Generic IT Terms
+auditable
 API
 APIs
 burstable
