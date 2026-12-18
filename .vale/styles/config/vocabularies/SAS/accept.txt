@@ -4,6 +4,7 @@ caslib
 caslibs
 Decisioning
 Intelligent Decisioning
+Mountpoint
 SASStudio
 SAS's
 Viya
@@ -30,6 +31,9 @@ Kubernetes
 # Kubernetes
 autoscaler
 autoscaling
+emptyDir
+Istio
+hostPath
 namespace
 namespaces
 kubeconfig
@@ -178,6 +182,7 @@ worldlines
 img
 OOM
 OOMs
+tmp
 
 # Commandline Tools
 sed
