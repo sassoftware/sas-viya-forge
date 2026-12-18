@@ -273,6 +273,9 @@ Now, you can run the preview-site.sh script, which will install the necessary de
 
 To stop the preview, simply hit CTRL+C.
 
+!!! note
+    Previewing the site uses fallback fonts. The deployed version of the Viya Forge site uses SAS's Anova font.
+
 ## Spell Checking
 
 An automatic spell checker will be run on any contribution. This spell checker is run using [vale](https://vale.sh/).
