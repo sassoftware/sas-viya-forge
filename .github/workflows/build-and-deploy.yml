@@ -16,8 +16,23 @@ permissions:
   
 jobs:
   build:
+    permissions:
+      id-token: write
+
     runs-on: ubuntu-latest
+
+    environment:
+      name: Public
+      deployment: false
+
     steps:
+      - name: Azure CLI Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -25,6 +40,20 @@ jobs:
           cache: 'pip'
       - run: pip install mkdocs-material 
       - run: pip install --user -r requirements.txt
+
+      - name: Download font assets
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            mkdir -p docs/overrides/assets/fonts
+            az storage blob download-batch \
+              --account-name viyaforgeassets \
+              --source fonts \
+              --destination docs/overrides/assets/fonts \
+              --auth-mode login \
+              --overwrite true
+
       - run: mkdir -p config/en
       - run: cp template/mkdocs.template config/en/mkdocs.yml
       - run: sed -i -e 's/LANG/en/g' config/en/mkdocs.yml
