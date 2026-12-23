@@ -189,7 +189,7 @@ function Main {
         [string]$OutputFile
     )
     
-    $topLevelDirs = @("reference-architectures", "best-practices", "guides", "pathways", "tools")
+    $topLevelDirs = @("reference-architectures", "best-practices", "guides", "pathways", "learning-assets", "tools")
     
     if ([string]::IsNullOrEmpty($RootDir) -or [string]::IsNullOrEmpty($OutputFile)) {
         Write-Host "Usage: .\generate-nav-tree.ps1 -RootDir <root_directory> -OutputFile <output_file>"

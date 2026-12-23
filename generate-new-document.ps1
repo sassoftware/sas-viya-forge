@@ -6,6 +6,7 @@ param(
     [string]$Type,
     [string]$GuideType,
     [string]$Day,
+    [string]$LearningSubject,
     [string]$Platform,
     [string]$Subject,
     [string]$ValidFrom,
@@ -22,18 +23,20 @@ function Show-Usage {
     Write-Host "  -Name                Specify the document filename (mandatory)"
     Write-Host "  -Title               Specify the document title (mandatory)"
     Write-Host "  -Type                Specify the document type (mandatory)."
-    Write-Host "                       Valid values are best-practice, guide, reference-architecture, pathway"
+    Write-Host "                       Valid values are best-practice, guide, reference-architecture, pathway, learning-asset"
     Write-Host "  -GuideType           Specify the guide type (mandatory if document type is 'guide')."
     Write-Host "                       Valid values are decision, implementation, deployment, operating"
     Write-Host "  -Day                 Specify the day in the lifecycle (mandatory if document type is 'best-practice')."
     Write-Host "                       Valid values are 0, 1, 2"
+    Write-Host "  -LearningSubject     Specify the learning subject (mandatory if document type is 'learning-asset')."
+    Write-Host "                       Valid values are architecture, administration"
     Write-Host "  -Platform            Specify the platform (optional)"
     Write-Host "                       Valid values are AWS, Azure, CNCF, GCP, OpenShift"
     Write-Host "  -ValidFrom           Specify the valid from version (mandatory)"
     Write-Host "  -ValidTo             Specify the valid to version (optional)"
     Write-Host "  -Subject             Specify the subject (optional)."
     Write-Host "                       Valid values are Security, Reliability, Cost, Performance & Scale, Efficiency"
-    Write-Host "  -ExternalContent     Specify if the document links to external content (optional)"
+    Write-Host "  -ExternalContent     Specify if the document links to external content (optional; always set for 'learning-asset')"
     Write-Host "  -Help                Display this help message"
     exit 1
 }
@@ -60,7 +63,7 @@ if ([string]::IsNullOrEmpty($Type)) {
 }
 
 # Validate document type
-$validTypes = @("best-practice", "guide", "reference-architecture", "pathway")
+$validTypes = @("best-practice", "guide", "reference-architecture", "pathway", "learning-asset")
 if ($validTypes -notcontains $Type) {
     Write-Host "Invalid document type: $Type"
     Show-Usage
@@ -94,6 +97,23 @@ if ($Type -eq "best-practice") {
     }
 }
 
+# Validate learning subject if document type is learning-asset
+if ($Type -eq "learning-asset") {
+    if ([string]::IsNullOrEmpty($LearningSubject)) {
+        Write-Host "Document type `"learning-asset`" provided, but Learning Subject is missing."
+        Show-Usage
+    }
+
+    $validLearningSubjects = @("architecture", "administration")
+    if ($validLearningSubjects -notcontains $LearningSubject) {
+        Write-Host "Invalid learning subject: $LearningSubject"
+        Show-Usage
+    }
+
+    # Learning assets always link to external content
+    $ExternalContent = $true
+}
+
 # Validate valid from date
 if ([string]::IsNullOrEmpty($ValidFrom)) {
     Write-Host "Valid from date is missing."
@@ -119,6 +139,9 @@ if ($Type -eq "guide") {
 } elseif ($Type -eq "best-practice") {
     $TemplateDir = "docs/en/templates/best-practice"
     $TargetDir = "docs/en/best-practices/day${Day}/$Name/$Date"
+} elseif ($Type -eq "learning-asset") {
+    $TemplateDir = "docs/en/templates/$Type"
+    $TargetDir = "docs/en/learning-assets/$LearningSubject/$Name/$Date"
 } else {
     $TemplateDir = "docs/en/templates/$Type"
     $TargetDir = "docs/en/${Type}s/$Name/$Date"

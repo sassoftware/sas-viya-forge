@@ -1,7 +1,6 @@
 ---
 title: "{{ DOCUMENT_TITLE }}"
 tags:
-  - Pathway
   - Valid From - {{VALID_FROM}}
 ---
 
@@ -16,4 +15,4 @@ It is a related tool to SAS 9 Content Assessment. SAS 9 Content Assessment Tool 
 ## External Content
 
 <!-- Provide a link to the external content. -->
-[SAS 9 Content Assessment for PC Users](https://sww2.sas.com/blogs/wp/gate/130808/sas-9-content-assessment-for-pc-users/sasg
+[SAS 9 Content Assessment for PC Users](https://sww2.sas.com/blogs/wp/gate/130808/sas-9-content-assessment-for-pc-users/)

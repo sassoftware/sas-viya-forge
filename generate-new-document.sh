@@ -9,18 +9,20 @@ usage() {
     echo "  -n, --name          Specify the document filename (mandatory)"
     echo "  -t, --title         Specify the document title (mandatory)"
     echo "  -c, --content-type  Specify the content type (mandatory)."
-    echo "                      Valid values are best-practice, guide, reference-architecture, pathway"
+    echo "                      Valid values are best-practice, guide, reference-architecture, pathway, learning-asset"
     echo "  -g, --guide-type    Specify the guide type (mandatory if content type is 'guide')."
     echo "                      Valid values are decision, implementation, deployment, operating"
     echo "  -d, --day           Specify the day in the lifecycle (mandatory if content type is 'best-practice')."
     echo "                      Valid values are 0, 1, 2"
+    echo "  -l, --learning-subject  Specify the learning subject (mandatory if content type is 'learning-asset')."
+    echo "                      Valid values are architecture, administration"
     echo "  -p, --platform      Specify the platform (optional)"
     echo "                      Valid values are AWS, Azure, CNCF, GCP, OpenShift"
     echo "  -b, --valid-from    Specify the valid from SAS Viya version (mandatory)"
     echo "  -e, --valid-to      Specify the valid to SAS Viya version (optional)"
     echo "  -s, --subject       Specify the subject (optional)."
     echo "                      Valid values are Security, Reliability, Cost, Performance & Scale, Efficiency"
-    echo "  -x, --external      Specify if the document links to external content (optional)"
+    echo "  -x, --external      Specify if the document links to external content (optional; always set for 'learning-asset')"
     echo "  -h, --help          Display this help message"
     exit 1
 }
@@ -74,6 +76,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         -d|--day)
             DAY="$2"
+            shift 2
+            ;;
+        -l|--learning-subject)
+            LEARNING_SUBJECT="$2"
             shift 2
             ;;
         -p|--platform)
@@ -133,7 +139,7 @@ then
 fi
 
 # Validate content type
-if [ "$CONTENT_TYPE" != "best-practice" ] && [ "$CONTENT_TYPE" != "guide" ] && [ "$CONTENT_TYPE" != "reference-architecture" ] && [ "$CONTENT_TYPE" != "pathway" ]; 
+if [ "$CONTENT_TYPE" != "best-practice" ] && [ "$CONTENT_TYPE" != "guide" ] && [ "$CONTENT_TYPE" != "reference-architecture" ] && [ "$CONTENT_TYPE" != "pathway" ] && [ "$CONTENT_TYPE" != "learning-asset" ]; 
 then
     echo "Invalid content type: $CONTENT_TYPE"
     usage
@@ -176,6 +182,25 @@ fi
 
 
 
+# Validate learning subject is set if content type is learning-asset
+if [ "$CONTENT_TYPE" = "learning-asset" ];
+then
+    if [ -z "$LEARNING_SUBJECT" ]; 
+    then
+        echo "Content type \"learning-asset\" provided, but Learning Subject is missing."
+        usage
+    else
+        # Validate learning subject
+        if [ "$LEARNING_SUBJECT" != "architecture" ] && [ "$LEARNING_SUBJECT" != "administration" ]; 
+        then
+            echo "Invalid learning subject: $LEARNING_SUBJECT"
+            usage
+        fi
+    fi
+    # Learning assets always link to external content
+    EXTERNAL_CONTENT=true
+fi
+
 # If valid from date is not provided, print the usage instructions
 if [ -z "$VALID_FROM" ]; 
 then
@@ -203,6 +228,10 @@ elif [ "$CONTENT_TYPE" == "best-practice" ];
 then
     TEMPLATE_DIR="docs/en/templates/best-practice"
     TARGET_DIR="docs/en/best-practices/day${DAY}/$DOCUMENT_NAME/$DATE"
+elif [ "$CONTENT_TYPE" == "learning-asset" ];
+then
+    TEMPLATE_DIR="docs/en/templates/$CONTENT_TYPE"
+    TARGET_DIR="docs/en/learning-assets/$LEARNING_SUBJECT/$DOCUMENT_NAME/$DATE"
 else
     TEMPLATE_DIR="docs/en/templates/$CONTENT_TYPE"
     TARGET_DIR="docs/en/${CONTENT_TYPE}s/$DOCUMENT_NAME/$DATE"

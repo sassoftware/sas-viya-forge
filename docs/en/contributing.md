@@ -81,18 +81,20 @@ Options:
   -n, --name          Specify the document filename (mandatory)
   -t, --title         Specify the document title (mandatory)
   -c, --content-type  Specify the content type (mandatory)
-                      Valid values are best-practice, guide, reference-architecture, pathway
+                      Valid values are best-practice, guide, reference-architecture, pathway, learning-asset
   -g, --guide-type    Specify the guide type (mandatory if document type is 'guide')
                       Valid values are decision, implementation, deployment, operating
   -d, --day           Specify the day in the lifecycle (mandatory if document type is 'best-practice')
                       Valid values are 0, 1, 2
+  -l, --learning-subject  Specify the learning subject (mandatory if document type is 'learning-asset')
+                      Valid values are architecture, administration
   -p, --platform      Specify the platform (optional)
                       Valid values are AWS, Azure, GCP, OpenShift
   -b, --valid-from    Specify the valid from date (mandatory)
   -e, --valid-to      Specify the valid to date (optional)
   -s, --subject       Specify the subject (optional).
                       Valid values are Security, Reliability, Cost, Performance & Scale, Efficiency
-  -x, --external      Specify if the document links to external content (optional)
+  -x, --external      Specify if the document links to external content (optional; always set for 'learning-asset')
   -h, --help          Display this help message
 ```
 
@@ -104,35 +106,38 @@ Parameters:
   -Name                Specify the document filename (mandatory)
   -Title               Specify the document title (mandatory)
   -Type                Specify the document type (mandatory)
-                       Valid values are best-practice, guide, reference-architecture, pathway
+                       Valid values are best-practice, guide, reference-architecture, pathway, learning-asset
   -GuideType           Specify the guide type (mandatory if document type is 'guide')
                        Valid values are decision, implementation, deployment, operating
   -Day                 Specify the day in the lifecycle (mandatory if document type is 'best-practice')
                        Valid values are 0, 1, 2
+  -LearningSubject     Specify the learning subject (mandatory if document type is 'learning-asset')
+                       Valid values are architecture, administration
   -Platform            Specify the platform (optional)
                        Valid values are AWS, Azure, CNCF, GCP, OpenShift
   -ValidFrom           Specify the valid from version (mandatory)
   -ValidTo             Specify the valid to version (optional)
   -Subject             Specify the subject (optional)
                        Valid values are Security, Reliability, Cost, Performance & Scale, Efficiency
-  -ExternalContent     Specify if the document links to external content (optional)
+  -ExternalContent     Specify if the document links to external content (optional; always set for 'learning-asset')
   -Help                Display this help message
 ```
 
 - The name of the document should a short name that can be used as folder and filenames. For example, for a document on High Availability deployment on AKS, the name could be ha-azure.
-- The content-type, guide-type and day options are explained in the next section "Content Types".
+- The content-type, guide-type, day and learning-subject options are explained in the next section "Content Types".
 - The platform refers to a specific platform for which the content is applicable. Use CNCF for any of the [CNCF certified Kubernetes distributions](https://www.cncf.io/training/certification/software-conformance/) that are not AWS, Azure, GCP or OpenShift.
 - The valid-from and valid-to options are explained in the section "Versioning".
 - The external option is explained in the section "External Content".
 
 ## Content Types
 
-Content is organized in four categories for which we accept submissions.
+Content is organized in five categories for which we accept submissions.
 
 * Best Practices
 * Guides
 * Reference Architectures
 * Pathways
+* Learning Assets
 
 ### Best Practices
 
@@ -217,6 +222,17 @@ A Pathway is combination of **Reference Architectures**, **Best Practices** and 
 Given the fact that Pathways do not provide unique content themselves but link existing content together, the index.md file should only include links to existing documents such as Reference Architectures, Guides and Best-Practices.
 
 If you use the generate-new-document script provided, you will automatically use this layout.
+
+### Learning Assets
+
+A Learning Asset links to external training or educational material, such as courses, workshops or presentations, that helps build knowledge in a specific subject. Learning Assets are organized by subject:
+
+* Architecture
+* Administration
+
+Since Learning Assets always link to external content, the -x/--external option (or -ExternalContent on Windows) is always implicitly set and does not need to be specified.
+
+If you use the generate-new-document script provided, you will automatically use the external content layout described below.
 
 ### External Content
 

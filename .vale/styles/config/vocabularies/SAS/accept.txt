@@ -113,6 +113,7 @@ client_secret
 OAuth
 Okta 
 OIDC
+Kerberos
 netrc
 RBAC
 
@@ -188,11 +189,13 @@ tmp
 sed
 
 # Miscellaneous
+architecting
 Caltech
 Citrix
 colocated
 colocation
 crowdsourced
+enablement
 Ergon
 millikelvin
 misconfigurations
